@@ -1,16 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Tray icon for wayscriber.
-
-  The nixpkgs wayscriber package ships only a binary, so the "wayscriber"
-  IconName it advertises over StatusNotifierItem resolves to nothing and tray
-  hosts draw a broken-image placeholder instead. Installed into the user's
-  hicolor theme by home/quickshell.nix.
-
-  Greys and the inked tip come from quickshell's Theme.qml, so the pencil reads
-  as part of the bar rather than as a foreign app icon. Drawn upright, then
-  rotated onto the diagonal: the nudge before the rotation recentres the
-  bounding box, which rotating a tapered shape throws off.
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
   <g transform="translate(12 12) scale(1.3) translate(-12 -12)">

@@ -30,24 +30,29 @@ let
 
     # browser
     firefox
+    tor-browser
 
     # apps
     keepassxc
     pavucontrol
     kdePackages.dolphin
+    pkgs.mcaselector
     obsidian
 
     # utilities
     bat
-    btop
+    # btop
     claude-code
     cloc
     cloudflared
     fd
+    ffmpeg
     fzf
     htop
     lazygit
     localsend
+    inetutils
+    lftp
     nwg-displays
     ripgrep
     tree

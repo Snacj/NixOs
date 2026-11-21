@@ -23,8 +23,8 @@ local menu        = "fuzzel"
 hl.on("hyprland.start", function()
     -- DankMaterialShell is a user unit (see home/dms.nix), pulled in by the
     -- hyprland-session.target start below, so it is not launched from here.
-    hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("hypridle")
+    -- hl.exec_cmd("hyprpaper")
+    -- hl.exec_cmd("hypridle")
     hl.exec_cmd("systemctl --user start hyprland-session.target")
     hl.exec_cmd("wayscriber --daemon")
 end)
