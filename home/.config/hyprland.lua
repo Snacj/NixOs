@@ -3,7 +3,18 @@
 ------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
-require("monitors")
+--
+-- monitors.lua is an out-of-store symlink into this repo (see home/hyprland.nix),
+-- so it disappears while a branch that lacks it is checked out. Guard the require
+-- so a missing layout falls back to auto-detect instead of killing the whole config.
+if not pcall(require, "monitors") then
+    hl.monitor({
+        output = "",
+        mode = "preferred",
+        position = "auto",
+        scale = 1.0
+    })
+end
 
 ---------------------
 ---- MY PROGRAMS ----
