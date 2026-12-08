@@ -59,6 +59,10 @@ let
     unzip
     usbutils
     zip
+    # phone utils
+    libimobiledevice
+    ifuse
+    libheif
 
     # wayland tools
     wayscriber
