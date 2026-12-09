@@ -1,6 +1,8 @@
 { pkgs, inputs, ... }:
 
 {
+  imports = [ inputs.dank-greeter.nixosModules.default ];
+
   # Hyprland compositor
   programs.hyprland = {
     enable = true;
@@ -15,12 +17,16 @@
     ];
   };
 
-  # Login manager
-  services.greetd = {
+  # User avatar / name in DMS
+  services.accounts-daemon.enable = true;
+
+  # Login manager: DMS greeter on greetd, running inside Hyprland.
+  # Its look follows the "Greeter" settings in DMS: settings.json, session
+  # state (wallpaper) and colors are copied from configHome every time greetd
+  # starts, so changes made in DMS show up after a reboot / greetd restart.
+  programs.dms-greeter = {
     enable = true;
-    settings.default_session = {
-      command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd start-hyprland";
-      user = "greeter";
-    };
+    compositor.name = "hyprland"; # package taken from programs.hyprland.package
+    configHome = "/home/snacj";
   };
 }

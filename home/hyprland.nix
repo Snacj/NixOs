@@ -11,10 +11,8 @@ in
     package = inputs.hyprland.packages.x86_64-linux.hyprland;
   };
 
+  # Wallpaper, idle and lock screen are handled by DMS (see dms.nix).
   xdg.configFile."hypr/hyprland.lua".source = ./.config/hyprland.lua;
-  xdg.configFile."hypr/hypridle.conf".source = ./.config/hypridle.conf;
-  xdg.configFile."hypr/hyprlock.conf".source = ./.config/hyprlock.conf;
-  xdg.configFile."hypr/hyprpaper.conf".source = ./.config/hyprpaper.conf;
 
   # per-host layout for require("monitors"); out-of-store so nwg-displays can write it
   xdg.configFile."hypr/monitors.lua".source =

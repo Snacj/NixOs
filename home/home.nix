@@ -25,7 +25,6 @@ let
     zls
 
     # launcher
-    wofi
     fuzzel
 
     # browser
@@ -36,7 +35,7 @@ let
     keepassxc
     pavucontrol
     kdePackages.dolphin
-    pkgs.mcaselector
+    mcaselector
     obsidian
 
     # utilities
@@ -67,10 +66,7 @@ let
     slurp
     swappy
 
-    # hypr ecosystem
-    hyprpaper
-    hypridle
-    hyprlock
+    # hypr ecosystem (wallpaper / idle / lock come from DMS)
     hyprpicker
 
     # media / brightness
@@ -87,8 +83,7 @@ let
   hostPackages = {
     oss = with pkgs; [
       prismlauncher
-      podman
-      podman-compose
+      podman-compose # podman itself is enabled system-wide in hosts/oss
       bambu-studio
     ];
   };
@@ -124,7 +119,7 @@ in
   };
 
   # gpg
-    programs.gpg = {
+  programs.gpg = {
     enable = true;
   };
 
@@ -134,12 +129,4 @@ in
     defaultCacheTtl = 600;
     maxCacheTtl = 7200;
   };
-
-  # ssh
-  programs.ssh.extraConfig = ''
-    Host homeserver
-      HostName ssh.snacj.com
-      User system
-      ProxyCommand cloudflared access ssh --hostname %h
-  '';
 }

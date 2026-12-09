@@ -38,6 +38,15 @@
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
     auto-optimise-store = true;
+    # Prebuilt Hyprland (flake input) and DMS greeter, instead of compiling.
+    substituters = [
+      "https://hyprland.cachix.org"
+      "https://nix-cache.duxlabs.dev"
+    ];
+    trusted-public-keys = [
+      "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+      "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0="
+    ];
   };
   nix.gc = {
     automatic = true;

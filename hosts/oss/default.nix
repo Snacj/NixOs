@@ -23,4 +23,7 @@
 
   # tailscale
   services.tailscale.enable = true;
+
+  # Podman (rootless containers; also writes /etc/containers policy + registries)
+  virtualisation.podman.enable = true;
 }

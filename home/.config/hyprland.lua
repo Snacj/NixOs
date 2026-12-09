@@ -23,7 +23,6 @@ end
 local mainMod     = "SUPER"
 local terminal    = "ghostty"
 local fileManager = "dolphin"
--- local menu        = "wofi --show drun"
 local menu        = "fuzzel"
 
 -------------------
@@ -34,8 +33,6 @@ local menu        = "fuzzel"
 hl.on("hyprland.start", function()
     -- DankMaterialShell is a user unit (see home/dms.nix), pulled in by the
     -- hyprland-session.target start below, so it is not launched from here.
-    -- hl.exec_cmd("hyprpaper")
-    -- hl.exec_cmd("hypridle")
     hl.exec_cmd("systemctl --user start hyprland-session.target")
     hl.exec_cmd("wayscriber --daemon")
 end)
@@ -168,7 +165,7 @@ hl.bind(mainMod .. " + V",         hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D",         hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P",         hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + F",         hl.dsp.window.fullscreen({ mode = 1 }))
-hl.bind(mainMod .. " + SHIFT + L",         hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + ALT + L",   hl.dsp.exec_cmd("dms ipc call lock lock"))
 
 -- Screenshots
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("grim ~/Pictures/Screenshots/screenshot_$(date +'%Y-%m-%d_%H-%M-%S').png"))

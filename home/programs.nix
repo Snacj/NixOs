@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, hostName, ... }:
 
 {
   # Ghostty
@@ -42,11 +42,17 @@
         IdentityFile = "~/.ssh/id_ed25519";
       };
     };
+    extraConfig = ''
+      Host homeserver
+        HostName ssh.snacj.com
+        User system
+        ProxyCommand cloudflared access ssh --hostname %h
+    '';
   };
 
-  # BTOP
+  # BTOP (AMD GPU stats only on the desktop; ROCm is a heavy build elsewhere)
   programs.btop = {
     enable = true;
-    package = pkgs.btop.override { rocmSupport = true; };
+    package = if hostName == "oss" then pkgs.btop.override { rocmSupport = true; } else pkgs.btop;
   };
 }

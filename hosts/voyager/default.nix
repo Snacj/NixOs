@@ -5,11 +5,8 @@
     ../../modules/nixos            # shared base (core, desktop, audio)
     ./hardware-configuration.nix
 
-    # Laptop GPU is not yet decided. This gives working graphics for the
-    # Wayland session; swap it for a vendor module once known, e.g.:
-    #   ../../modules/nixos/gpu/amd.nix
-    #   ../../modules/nixos/gpu/intel.nix
-    ../../modules/nixos/gpu/generic.nix
+    ../../modules/nixos/gpu/intel.nix
+    ../../modules/nixos/laptop.nix # battery, power profiles, bluetooth, fwupd
 
     # Deliberately NOT imported on the laptop:
     #   - ../../modules/nixos/gaming.nix   (no Steam)
