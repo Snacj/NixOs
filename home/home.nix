@@ -114,6 +114,16 @@ in
     gtk.enable = true;
   };
 
+  # Icon theme (DMS/Qt reads it via the gtk3 platform theme; an unset or
+  # missing theme breaks tray icons like wayscriber's).
+  gtk = {
+    enable = true;
+    iconTheme = {
+      name = "Adwaita";
+      package = pkgs.adwaita-icon-theme;
+    };
+  };
+
   home.sessionVariables = {
     EDITOR = "nvim";
   };
